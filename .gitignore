@@ -1,0 +1,72 @@
+# ===================================
+# Node dependencies
+# ===================================
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# ===================================
+# Build and production outputs
+# ===================================
+dist/
+build/
+client/build/
+server/dist/
+
+# ===================================
+# Logs and runtime files
+# ===================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===================================
+# Environment variables
+# ===================================
+.env
+.env.*
+!.env.example   # keep example env file
+
+# ===================================
+# OS and editor files
+# ===================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ===================================
+# Testing and coverage
+# ===================================
+coverage/
+client/coverage/
+server/coverage/
+
+# ===================================
+# Public and static assets (built)
+# ===================================
+client/public/
+*.cache/
+*.tmp/
+
+# ===================================
+# Database dumps or local data
+# ===================================
+*.sql
+*.sqlite
+*.db
+
+# ===================================
+# Optional: package managers
+# ===================================
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ===================================
+# Miscellaneous
+# ===================================
+*.min.js
+*.min.css

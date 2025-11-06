@@ -1,0 +1,5 @@
+/* Import Tailwind CSS */
+@import "tailwindcss";
+
+/* Apply dark variant to all elements */
+@custom-variant dark (&:where(.dark, .dark *));
