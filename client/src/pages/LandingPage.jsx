@@ -1,16 +1,25 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function LandingPage() {
-    return (
-        <section className="flex flex-col items-center justify-center text-center py-64 px-6">
+    const [users, setUsers] = useState([]);
 
+    useEffect(() => {
+        fetch("http://localhost:3000/api/mock-data")
+            .then(res => res.json())
+            .then(data => setUsers(data))
+    })
+
+    return (
+        <section className="text-center px-6">
             <div className=''>
-                <h1 className="text-4xl font-bold mb-4 text-neutral-900 dark:text-white">
+                <span className='bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-white transition-colors duration-300 px-3 py-1 rounded-full text-xs font-bold'>MERN STACK</span>
+                <h1 className="text-4xl mt-2 font-bold mb-4 text-neutral-900 dark:text-white">
                     Build Faster. Launch Better.
                 </h1>
-                <p className="text-neutral-600 dark:text-neutral-400 max-w-md">
-                    A minimal Vite+React with an Express JS backend boilerplate for modern developers. Clean, responsive,
-                    and theme-ready out of the box.
+                <p className="text-neutral-600 dark:text-neutral-400 max-w-lg text-center">
+                    {users.map((user, index) => (
+                        <p key={index}>{user.description}</p>
+                    ))}
                 </p>
 
                 <button
@@ -20,6 +29,5 @@ export default function LandingPage() {
                 </button>
             </div>
         </section>
-
     )
 }

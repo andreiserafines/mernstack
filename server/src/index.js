@@ -8,6 +8,19 @@ const app = express();
 app.use(cors()); // Allows cross-origin requests
 app.use(express.json()); // Parses incoming JSON requests
 
+// Mock data
+const mockData = [
+  {
+    description:
+      'A minimal Vite+React with an Express JS backend boilerplate for modern developers. Clean, responsive, and theme-ready out of the box.'
+  }
+];
+
+// Route to get mock data
+app.get('/api/mock-data', (req, res) => {
+  res.json(mockData);
+});
+
 // Default route
 app.get('/', (req, res) => {
   res.send('Hello World!');
